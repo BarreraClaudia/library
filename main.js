@@ -78,32 +78,90 @@ class Book {
   }
 }
 
+// Form
+
 const dialog = document.querySelector('dialog');
 const addBookBtn = document.querySelector('.add-book-btn');
 const cancelBtn = document.querySelector('.cancel-btn');
 const submitBookBtn = document.querySelector('.submit-btn');
 
-addBookBtn.addEventListener('click', () => {
+addBookBtn.addEventListener('click', (e) => {
   dialog.showModal();
 });
 
-cancelBtn.addEventListener('click', () => {
+cancelBtn.addEventListener('click', (e) => {
   dialog.close();
 });
+
+let titleInput = document.querySelector('#book-title');
+let authorInput = document.querySelector('#book-author');
+let pagesInput = document.querySelector('#book-pages');
+
+let titleError = document.querySelector('.title-error');
+let authorError = document.querySelector('.author-error');
+let pagesError = document.querySelector('.pages-error');
 
 submitBookBtn.addEventListener('click', (e) => {
   e.preventDefault();
 
-  let title = document.querySelector('#book-title').value;
-  let author = document.querySelector('#book-author').value;
-  let pages = document.querySelector('#book-pages').value;
+  if (
+    !titleInput.validity.valid ||
+    !authorInput.validity.valid ||
+    !pagesInput.validity.valid
+  ) {
+    showError();
+  } else {
+    let title = document.querySelector('#book-title').value;
+    let author = document.querySelector('#book-author').value;
+    let pages = document.querySelector('#book-pages').value;
 
-  const newBook = new Book(title, author, pages);
-  newBook.addBookToLibrary(newBook);
-  displayBooks();
+    const newBook = new Book(title, author, pages);
+    newBook.addBookToLibrary(newBook);
+    displayBooks();
 
-  dialog.close();
-  document.querySelector('#add-book-form').reset(); // clear form inputs
+    dialog.close();
+    document.querySelector('#add-book-form').reset(); // clear form inputs
+  }
+});
+
+// Validation
+
+function showError() {
+  if (titleInput.validity.valueMissing) {
+    titleError.textContent = 'You need to enter a title.';
+  }
+
+  if (authorInput.validity.valueMissing) {
+    authorError.textContent = 'You need to enter an author.';
+  }
+
+  if (pagesInput.validity.valueMissing) {
+    pagesError.textContent = 'You need to enter number of pages.';
+  }
+}
+
+titleInput.addEventListener('input', (e) => {
+  if (titleInput.validity.valid) {
+    titleError.textContent = '';
+  } else {
+    showError();
+  }
+});
+
+authorInput.addEventListener('input', (e) => {
+  if (authorInput.validity.valid) {
+    authorError.textContent = '';
+  } else {
+    showError();
+  }
+});
+
+pagesInput.addEventListener('input', (e) => {
+  if (pagesInput.validity.valid) {
+    pagesError.textContent = '';
+  } else {
+    showError();
+  }
 });
 
 function displayBooks() {

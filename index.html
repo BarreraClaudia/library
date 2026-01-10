@@ -25,14 +25,17 @@
             <h2>Add New Book</h2>
             <div class="form-group">
                 <label for="book-title">Title</label>
+                <span class="title-error" aria-live="polite"></span>
                 <input type="text" id="book-title" name="book-title" required>
             </div>
             <div class="form-group">
                 <label for="book-author">Author</label>
+                <span class="author-error" aria-live="polite"></span>
                 <input type="text" id="book-author" name="book-author" required>
             </div>
             <div class="form-group">
                 <label for="book-pages">Pages</label>
+                <span class="pages-error" aria-live="polite"></span>
                 <input type="number" id="book-pages" name="book-pages" required>
             </div>
             <button type="submit" form="add-book-form" class="submit-btn">Submit</button>
@@ -59,7 +62,6 @@
                 Widlund</a> on <a
                 href="https://unsplash.com/photos/assorted-books-ZtI4l8EvyUw?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash"
                 target="_blank" rel="noopener noreferrer">Unsplash</a>
-
         </div>
     </footer>
 

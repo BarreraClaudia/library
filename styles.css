@@ -267,6 +267,12 @@ dialog button {
   background-color: #525252;
 }
 
+.title-error,
+.author-error,
+.pages-error {
+  color: red;
+}
+
 /*
 ----------
 Media Query
